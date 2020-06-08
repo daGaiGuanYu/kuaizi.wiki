@@ -1,0 +1,16 @@
+# handler
+**筷子**从许多优秀的框架中窃取了许多概念，handler 就是其中之一，**处理一个 http 请求的函数（或者方法）就可以叫做 handler**。
+
+### 处理特定方法、特定路径的请求
+比如，处理一个方法为```post```，路径为```/api/user```的请求：
+> 可以使用 [postman](https://www.postman.com/) 模拟 post 请求
+
+```
+const { HandleRequest, Server } = require('kuaizi')
+
+Server.start(8080)
+
+HandleRequest.post('/api/user', ctx => {
+  return '你好想在试图增加一个用户'
+})
+```
