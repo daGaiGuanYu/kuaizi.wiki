@@ -5,7 +5,7 @@
 比如，处理一个方法为```post```，路径为```/api/user```的请求：
 > 可以使用 [postman](https://www.postman.com/) 模拟 post 请求
 
-```
+```javascript
 const { HandleRequest, Server } = require('kuaizi')
 
 Server.start(8080)
