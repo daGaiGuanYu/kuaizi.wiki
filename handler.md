@@ -21,3 +21,22 @@ HandleRequest.post('/api/user', ctx => {
 http 请求可以传很多种格式的数据，目前最常用的两种就是**query参数**和**json数据**。  
 假设有这样一个请求：
 ![post-user-data](https://gitee.com/dggy/picpic/raw/master/other/post-user-data.png)
+
+如果你想取出请求里的数据，可以这样：
+```javascript
+const { HandleRequest, Server } = require('kuaizi')
+
+Server.start(8080)
+
+HandleRequest.post('/api/user', async ctx => {
+  const query = ctx.getQuery()
+  const data = await ctx.getJson()
+
+  console.log(query)
+  console.log(data)
+
+  return {
+    query, data
+  }
+})
+```
