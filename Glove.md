@@ -47,6 +47,9 @@ HandleRequest.post('/api/b', ctx => {
 使用 postman 调用这些接口后，可以看到  
 ![log](https://gitee.com/dggy/picpic/raw/master/other/log.png)
 
+glove 的第一个参数（fn）是 handler，如果 glove 里不调用 fn，那么这个请求就不会被 handler 处理。登录验证、权限认证时，常用到。  
+第二个参数就是 handler 的入参，传入 fn 前，可以对 ctx 添加一些属性、方法。
+
 # 多个手套
 比如你有 aGlove、bGlove、cGlove，可以这样：
 ```javascript
